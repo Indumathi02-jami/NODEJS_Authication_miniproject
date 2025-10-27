@@ -20,16 +20,16 @@ app.use(express.urlencoded({ extended: true }))
 
 
 
-mongoose.connect(process.env.MONGO_URI)
+mongoose.connect(process.env.MONGO_URL)
     .then(() => {
-        console.log("MongoDB Connected Succesfully!");
+        console.log("MongoDB Connected Successfully!");
     })
     .catch((error) => {
         console.log(`${error}`);
     });
 
 const store = new MongoDBStore({
-    uri: process.env.MONGO_URI,
+    uri: process.env.MONGO_URL,
     collection: "mySession"
 })
 app.use(session({
